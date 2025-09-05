@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Robi — Premium Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; 
+  --card:#0f1724; 
+  --muted:#94a3b8; 
+  --accent:#7c3aed; 
+  --accent-2:#06b6d4; 
+  --glass:rgba(255,255,255,0.04);
+  --glass-2:rgba(255,255,255,0.02);
+  --hover-glow:rgba(124,58,237,0.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial; background:var(--bg);color:#e6eef8;scroll-behavior:smooth;overflow-x:hidden;}
+#particles{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;}
+
+/* Fade & hover */
+.fade-up{opacity:0; transform:translateY(20px); transition:all .8s ease;}
+.fade-up.show{opacity:1; transform:none;}
+.scale-hover:hover{transform:scale(1.05); transition:transform .3s ease;}
+
+/* Layout */
+.wrap{max-width:1200px;margin:32px auto;padding:24px;display:grid;grid-template-columns:300px 1fr;gap:28px;position:relative;z-index:1}
+
+/* Sidebar */
+.sidebar{background:linear-gradient(180deg,var(--card),#0b1220);border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 10px 40px rgba(2,6,23,0.7);position:sticky;top:20px;z-index:2}
+.avatar{width:100%;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,0.06);transition:all .3s ease;}
+.avatar img{width:100%;height:auto;display:block;transition:all .3s ease;}
+.avatar:hover{transform:scale(1.08) rotate(-2deg); box-shadow:0 0 20px var(--hover-glow);}
+.name{font-size:22px;font-weight:800;margin-top:12px}
+.role{color:var(--muted);margin-top:6px;font-size:14px}
+.meta{margin-top:18px;color:var(--muted);font-size:14px}
+.meta div{margin-bottom:8px;position:relative;}
+.meta div::after{content:'';position:absolute;left:0;bottom:-2px;width:0%;height:2px;background:var(--accent);transition:0.3s;}
+.meta div:hover::after{width:100%;}
+.socials{display:flex;gap:10px;margin-top:14px}
+.socials a{padding:10px;border-radius:12px;background:var(--glass);color:#dbeafe;font-size:14px;text-decoration:none;transition:all .3s ease;}
+.socials a:hover{box-shadow:0 0 15px var(--hover-glow);transform:scale(1.1);}
+
+/* Main */
+.main{display:flex;flex-direction:column;gap:24px}
+.hero{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:30px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);display:flex;gap:30px;align-items:center;overflow:hidden;position:relative}
+.hero-left{flex:1;z-index:2}
+.hero h1{margin:0;font-size:32px;line-height:1.1;font-weight:800;background:linear-gradient(90deg,#7c3aed,#06b6d4,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradientMove 5s ease infinite;}
+@keyframes gradientMove{0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
+.typing{color:var(--accent);font-weight:700;margin-top:8px;font-family:'JetBrains Mono', monospace;}
+.hero p{color:var(--muted);margin-top:12px;font-size:15px;line-height:1.6;}
+.cta{margin-top:16px;display:flex;gap:14px}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:12px 18px;border-radius:12px;color:white;border:none;cursor:pointer;font-weight:700;transition:all .3s ease; box-shadow:0 5px 15px rgba(124,58,237,0.5);}
+.btn:hover{transform:scale(1.05); box-shadow:0 8px 25px rgba(124,58,237,0.7);}
+.outline{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px 18px;border-radius:12px;color:var(--muted);cursor:pointer;transition:all .3s ease;}
+.outline:hover{background:rgba(124,58,237,0.1);border-color:var(--accent); color:white; transform:scale(1.05);}
+
+/* Cards */
+.card{background:linear-gradient(180deg,var(--glass),var(--glass-2));padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 40px rgba(2,6,23,0.6);opacity:0;transform:translateY(20px);transition:all .8s ease}
+.card.show{opacity:1;transform:none}
+.card h3{margin:0 0 12px}
+.skills-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-around;}
+.skill-circle{position:relative;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-weight:600;color:white;transition:all .5s ease;cursor:pointer;}
+.skill-circle svg{transform:rotate(-90deg);}
+.skill-circle circle{fill:none;stroke-width:6;stroke:#444;}
+.skill-circle circle.progress{stroke:var(--accent);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1s ease;}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.project{padding:18px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);transition:all .4s ease;cursor:pointer;overflow:hidden;position:relative;}
+.project:hover{transform:scale(1.05) translateY(-5px);box-shadow:0 15px 40px rgba(124,58,237,0.5);}
+.project img{width:100%;border-radius:12px;transform:translateY(20px);opacity:0;transition:all 0.7s ease;}
+.project.show img{transform:translateY(0);opacity:1;}
+.project h4{margin:0 0 8px}
+.project p{color:var(--muted);margin:0 0 12px}
+.project a{color:var(--accent); text-decoration:none; font-weight:600; transition:all .3s;}
+.project a:hover{color:var(--accent-2); text-decoration:underline;}
+
+/* Footer */
+footer{grid-column:1/-1;text-align:center;color:var(--muted);margin-top:18px;font-size:14px;}
+
+/* Responsive */
+@media(max-width:980px){.wrap{grid-template-columns:1fr;gap:20px}.grid{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.hero{flex-direction:column;align-items:center;text-align:center}.hero-left{flex:unset}}
+.topbar{position:sticky;top:12px;z-index:40}
+.nav{display:flex;gap:12px;justify-content:center;margin-bottom:12px}
+.nav a{color:var(--muted);padding:10px 14px;border-radius:12px;text-decoration:none;transition:all .3s;}
+.nav a.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;}
+.hero-img-wrap{border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,0.04);transition:all .5s ease;}
+.hero-img-wrap:hover{transform:scale(1.05); box-shadow:0 0 25px rgba(124,58,237,0.5);}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="wrap">
+<aside class="sidebar fade-up">
+<div class="avatar"><img src="robi.jpg" alt="Robi Photo"></div>
+<div class="name">Robi</div>
+<div class="role">Frontend Developer — Kurigram</div>
+<div class="meta">
+<div>📍 ঠিকানা: Kurigram, Bangladesh</div>
+<div>🏫 কলেজ: Kurigram Government College</div>
+<div>✉️ ইমেইল: <a href="mailto:ADD-YOUR-EMAIL">ADD-YOUR-EMAIL</a></div>
+</div>
+<div class="socials">
+<a href="https://github.com/yourusername" target="_blank">GitHub</a>
+<a href="https://www.linkedin.com/in/it-s-robi-4a2757382/" target="_blank">LinkedIn</a>
+</div>
+</aside>
+<main class="main">
+<div class="topbar">
+<nav class="nav" id="nav">
+<a href="#about" class="active">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+
+<section id="hero" class="hero card fade-up show">
+<div class="hero-left">
+<h1>আমি <span>Robi</span>, তোমার ভবিষ্যত Web Developer</h1>
+<div class="typing" id="typing"></div>
+<p class="meta">আমি pixel‑perfect UI, responsive design, এবং সহজে scale-able code লিখতে বিশ্বাস করি। Project‑based approach নিয়ে কাজ করতে ভালো লাগে।</p>
+<div class="cta">
+<button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+<button class="outline" onclick="downloadResume()">Download CV</button>
+</div>
+</div>
+<div style="width:220px">
+<div class="hero-img-wrap">
+<img src="robi.jpg" alt="Robi" style="width:100%;display:block">
+</div>
+</div>
+</section>
+
+<section id="about" class="card fade-up">
+<h3>পরিচিতি</h3>
+<p class="meta">আমি Robi — Kurigram থেকে। ওয়েব ডেভেলপমেন্টে আগ্রহ, এবং অধ্যয়ন‑ভিত্তিক প্রোজেক্ট করে নিজেকে উন্নত করছি।</p>
+</section>
+
+<section id="skills" class="card fade-up">
+<h3>Skills</h3>
+<div class="grid">
+<div class="skill-circle" data-percent="90">HTML</div>
+<div class="skill-circle" data-percent="85">CSS</div>
+<div class="skill-circle" data-percent="80">JS</div>
+<div class="skill-circle" data-percent="75">React</div>
+</div>
+</section>
+
+<section id="projects" class="card fade-up">
+<h3>Featured Projects</h3>
+<div class="projects">
+<div class="project scale-hover">
+<h4>Facebook Mini Clone</h4>
+<p>Responsive feed UI, profile card, and theme toggle. HTML/CSS/JS based demo.</p>
+<a href="#">View Project</a>
+<img src="project1.jpg" alt="">
+</div>
+<div class="project scale-hover">
+<h4>Portfolio Website</h4>
+<p>My personal portfolio with animations, smooth scroll and interactive sections.</p>
+<a href="#">View Project</a>
+<img src="project2.jpg" alt="">
+</div>
+</div>
+</section>
+
+<footer>
+© <span id="year"></span> Robi. All rights reserved.
+</footer>
+</main>
+</div>
+
+<script>
+// Typing effect
+const texts = ["Frontend Developer","React Enthusiast","UI/UX Lover"];
+let count = 0; let index = 0; let currentText = ""; let letter = "";
+(function type(){
+  if(count === texts.length) count = 0;
+  currentText = texts[count];
+  letter = currentText.slice(0,++index);
+  document.getElementById("typing").textContent = letter;
+  if(letter.length === currentText.length){count++; index=0; setTimeout(type,1000);} else {setTimeout(type,150);}
+})();
+
+// Fade-up on scroll
+const faders = document.querySelectorAll('.fade-up');
+const appearOptions = {threshold:0.1,rootMargin:"0px 0px -50px 0px"};
+const appearOnScroll = new IntersectionObserver(function(entries,observer){
+entries.forEach(entry=>{
+  if(!entry.isIntersecting) return;
+  entry.target.classList.add('show');
+  observer.unobserve(entry.target);
+});
+},appearOptions);
+faders.forEach(fader=>{appearOnScroll.observe(fader);});
+
+// Skills circle animation
+const skills = document.querySelectorAll('.skill-circle');
+skills.forEach(skill=>{
+  const percent = skill.getAttribute('data-percent');
+  const circle = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  circle.setAttribute("viewBox","0 0 100 100");
+  circle.innerHTML = `<circle cx="50" cy="50" r="50"/><circle class="progress" cx="50" cy="50" r="50"/>`;
+  skill.appendChild(circle);
+  setTimeout(()=>{skill.querySelector('.progress').style.strokeDashoffset = 314 - (314*percent/100)},500);
+});
+
+// Footer year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Dummy download
+function downloadResume(){alert("CV download function called!");}
+
+// Simple particle effect
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d'); canvas.width=innerWidth; canvas.height=innerHeight;
+let particles=[]; for(let i=0;i<100;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,dx:(Math.random()-0.5),dy:(Math.random()-0.5)})}
+function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(124,58,237,0.5)';ctx.fill();p.x+=p.dx;p.y+=p.dy;if(p.x>canvas.width)p.x=0;if(p.x<0)p.x=canvas.width;if(p.y>canvas.height)p.y=0;if(p.y<0)p.y=canvas.height;});requestAnimationFrame(animateParticles);}
+animateParticles();
+</script>
+</body>
+</html>
